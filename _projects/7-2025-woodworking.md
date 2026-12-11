@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Creative Projects & Woodworking
+title: Creative Projects
 description: A progression of design and assembly skills, moving from cardboard modeling to functional, fine woodworking.
 technologies: [Woodworking, Cardboard Prototyping, Joinery, Wood Finishing]
 image: /assets/images/SailboatSide2.jpg
