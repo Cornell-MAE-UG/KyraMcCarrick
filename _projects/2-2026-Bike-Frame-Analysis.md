@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Parametric Bike Frame Design & Analysis
+title: Parametric Bike Frame Design
 description: Using parametric CAD modeling and finite element analysis (FEA) project to design a bike frame from scratch
 technologies: [Onshape, Parametric CAD, ANSYS, Finite Element Analysis, Structural Mechanics]
 image: /assets/images/Frame_No_Weld.jpeg

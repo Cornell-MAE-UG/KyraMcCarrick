@@ -3,6 +3,7 @@ layout: project
 title: Torque Wrench Design
 description: FEA Analysis of a titanium torque wrench using ANSYS.
 image: assets/images/3b.png
+published: false
 ---
 
 **MAE 3270**
