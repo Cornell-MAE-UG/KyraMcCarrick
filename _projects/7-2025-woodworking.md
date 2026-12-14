@@ -3,7 +3,7 @@ layout: project
 title: Creative Projects
 description: A progression of design and assembly skills, moving from cardboard modeling to functional, fine woodworking.
 technologies: [Woodworking, Cardboard Prototyping, Joinery, Wood Finishing]
-image: /assets/images/SailboatSide2.jpg
+image: /assets/images/Sailboat_Cover.png
 ---
 
 I have always been interested in designing and creating models. Starting with Legos, followed by metal or wood sculpture kits, I learned to follow increasingly complicated assembly instructions. Before long, I began designing my own models from scratch, applying these structural concepts to new mediums. 
