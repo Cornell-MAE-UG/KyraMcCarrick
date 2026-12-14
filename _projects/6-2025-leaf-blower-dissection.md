@@ -5,16 +5,27 @@ description: Fluid mechanics analysis and reverse-engineering of an everyday dev
 image: /assets/images/Leafblower.jpg
 ---
 
+<style>
+  .pi { margin: 10px 0 30px; }
+  .pi-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pi-tags span { font-size: 0.8em; padding: 3px 10px; border-radius: 999px; background: #e6e8ef; color: #3a3f58; }
+</style>
+ 
+<div class="pi">
+  <p><em>MAE 3230 · Cornell University · Fall 2025</em><br>
+  Team: Kyra McCarrick, Kat Volkova, Leah Staller, Olivia Tolliver</p>
+  <div class="pi-tags">
+    <span>Reverse Engineering</span><span>Video Editing</span><span>Conservation of Mass</span><span>Bernoulli Equation</span><span>Cordier Diagrams</span><span>Haaland Equation</span><span>Pump Scaling Relations</span>
+  </div>
+</div>
+ 
+---
+
+### Project Overview
 As part of the MAE 3230 Fluid Mechanics course, our final project involved dissecting an everyday item that utilizes fluid mechanical devices and producing an explanatory video. My group chose to reverse-engineer a leaf blower, which consists of centrifugal pumps, internal piping, fluid containers, and a two-stroke engine. I loved having the opportunity to get my hands dirty (literally) to see how the concepts I learned in lecture could be utilized to make everyday tasks easier. 
 
 <div style="clear: both; padding-top: 20px;"></div>
 
-### Key Concepts Applied
-Our teardown and subsequent analysis required the application of several core fluid mechanics principles:
-
-<p style="margin: 20px 0 40px 0; font-size: 1.1em; line-height: 1.8;">
-    <strong>Conservation of Mass</strong> &nbsp;|&nbsp; <strong>The Bernoulli Equation</strong> &nbsp;|&nbsp; <strong>Cordier Diagrams</strong> &nbsp;|&nbsp; <strong>The Haaland Equation</strong> &nbsp;|&nbsp; <strong>Pump Scaling Relations</strong>
-</p>
 
 ### Video Presentation
 I was responsible for the video editing process to ensure our technical analysis was communicated clearly. You can view our final project video below:

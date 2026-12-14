@@ -40,11 +40,11 @@ image: assets/images/Turbine_Cover.png
   <div class="wt-stat"><b>2379 RPM</b><small>max free spin (3000 RPM limit)</small></div>
 </div>
  
-## Project Overview
+### Project Overview
  
 We were asked to design a three-bladed rotor for a small horizontal-axis wind turbine that extracts as much shaft power as possible in a wind tunnel and beats the course's reference blade (Lab 4 Blade 7). Each blade had to be at most 6 in long, overhang less than 2 in downstream, fit the existing hub, survive a 10 m/s gust in Accura 25 resin, and keep the rotor under 3000 RPM. We designed for 5.35 m/s, the wind speed that contributes the most energy under the course's specified wind distribution.
  
-## Design Process
+### Design Process
  
 We chose the NACA 4412 airfoil for its high lift-to-drag ratio at low Reynolds numbers. A MATLAB Blade Element Momentum script, using XFOIL airfoil data, set the chord and twist at 20 stations along the blade to hold each section near its best angle of attack (7°) at a design tip-speed ratio of 7. A beam model under a 10 m/s gust gave a peak bending stress of 3.2 MPa, a safety factor of 17. Our first print, the "Drag Machine," wouldn't spin even above 8 m/s, so we thinned the trailing edge to cut drag, steepened the root pitch to stop the root from stalling, and widened the chord for more lift and starting torque.
  
@@ -63,7 +63,7 @@ We chose the NACA 4412 airfoil for its high lift-to-drag ratio at low Reynolds n
   <figcaption>The three changes from the initial prototype to the final design.</figcaption>
 </figure>
  
-## Testing Summary
+### Testing Summary
  
 We tested the final rotor at four wind speeds from 3.9 to 5.6 m/s. At each speed we raised the magnetic brake current in steps from free spin to stall, logging torque, RPM, and Pitot-tube pressure at each step, and computed shaft power, power coefficient, and tip-speed ratio. The rotor reached 1.57 W at 5.6 m/s and 0.99 W at 5.1 m/s, 2.4× the reference blade. Peak efficiency came at a tip-speed ratio of about 4.3 instead of 7, and power at the design speed was about a third of our model's prediction, which we attribute to bearing friction, tip losses, and the wider chord. Our next iteration would design around a tip-speed ratio of 4.5 and build friction and tip losses into the model.
  
@@ -91,6 +91,6 @@ We tested the final rotor at four wind speeds from 3.9 to 5.6 m/s. At each speed
   <figcaption>Power held flat between 1150 and 1450 RPM, then the whole blade stalled suddenly under heavy braking.</figcaption>
 </figure>
  
-## My Contribution
+### My Contribution
  
 I worked on every stage of the project: the MATLAB BEM model, the blade CAD and bending-stress check, the redesign after the first prototype, running the wind tunnel tests and analyzing the data, and writing the final report and presentation.

@@ -6,6 +6,23 @@ technologies: [Laser Cutting, 3D Printing, Acrylic Fabrication, Mechanism Design
 image: /assets/images/finaldownside.jpg
 ---
 
+<style>
+  .pi { margin: 10px 0 30px; }
+  .pi-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pi-tags span { font-size: 0.8em; padding: 3px 10px; border-radius: 999px; background: #e6e8ef; color: #3a3f58; }
+</style>
+ 
+<div class="pi">
+  <p><em>MAE 2250 · Cornell University · Spring 2025</em><br>
+  Team: Kyra McCarrick, Kat Volkova, Leah Staller, Olivia Tolliver</p>
+  <div class="pi-tags">
+    <span>Laser Cutting</span><span>3D Printing</span><span>Acrylic Fabrication</span><span>Mechanism Design</span><span>Structural Testing</span>
+  </div>
+</div>
+ 
+---
+
+### Project Overview
 As part of my MAE 2250 (Intro to Mechanical Design) course, my team ("4Store") was tasked with addressing a problem and then designing and creating a solution. We interviewed many college students, and found that a common issue was a lack of storage space. We focused on unusable vertical space, specifically in closets, where the back and top areas are often completely inaccessible.
 
 ### Brainstorming & Ideation
