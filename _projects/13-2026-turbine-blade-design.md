@@ -23,20 +23,13 @@ image: assets/images/Turbine_Cover.png
 </style>
  
 <div class="wt-hero">
-  <div class="wt-hero-text">
-    <p><em>MAE 4272 · Cornell University · Fall 2026</em><br>
-    Team: Kyra McCarrick, Ethan Kim, Kat Volkova, Erik Salamanca</p>
-    <p>We designed, 3D printed, and wind-tunnel tested a three-bladed rotor for a small horizontal-axis wind turbine. The goal was to get as much shaft power as possible out of a 6 in blade and beat the course's reference blade.</p>
-    <div class="wt-tags">
-      <span>MATLAB</span><span>Blade Element Momentum theory</span><span>XFOIL</span>
-      <span>CAD</span><span>SLA printing (Accura 25)</span><span>LabVIEW</span><span>Wind tunnel testing</span>
-    </div>
+  <p><em>MAE 4272 · Cornell University · Fall 2026</em><br>
+  Team: Kyra McCarrick, Ethan Kim, Kat Volkova, Erik Salamanca</p>
+  <div class="wt-tags">
+    <span>MATLAB</span><span>Blade Element Momentum theory</span><span>XFOIL</span>
+    <span>CAD</span><span>SLA printing (Accura 25)</span><span>LabVIEW</span><span>Wind tunnel testing</span>
   </div>
 </div>
- 
-<!-- Optional: add a line about your own role, e.g.
-**My role:** ...
--->
  
 ---
  
@@ -47,64 +40,57 @@ image: assets/images/Turbine_Cover.png
   <div class="wt-stat"><b>2379 RPM</b><small>max free spin (3000 RPM limit)</small></div>
 </div>
  
-## Design
+## Project Overview
  
-**Constraints:** blade span ≤ 6 in, under 2 in of downstream overhang, a fit to the existing hub, and a speed under 3000 RPM.
+We were asked to design a three-bladed rotor for a small horizontal-axis wind turbine that extracts as much shaft power as possible in a wind tunnel and beats the course's reference blade (Lab 4 Blade 7). Each blade had to be at most 6 in long, overhang less than 2 in downstream, fit the existing hub, survive a 10 m/s gust in Accura 25 resin, and keep the rotor under 3000 RPM. We designed for 5.35 m/s, the wind speed that contributes the most energy under the course's specified wind distribution.
  
-We picked the NACA 4412 airfoil and wrote a MATLAB Blade Element Momentum script that set the chord and twist at 20 stations along the blade, keeping each section near its best angle of attack (7°) at a design tip-speed ratio of 7.
+## Design Process
+ 
+We chose the NACA 4412 airfoil for its high lift-to-drag ratio at low Reynolds numbers. A MATLAB Blade Element Momentum script, using XFOIL airfoil data, set the chord and twist at 20 stations along the blade to hold each section near its best angle of attack (7°) at a design tip-speed ratio of 7. A beam model under a 10 m/s gust gave a peak bending stress of 3.2 MPa, a safety factor of 17. Our first print, the "Drag Machine," wouldn't spin even above 8 m/s, so we thinned the trailing edge to cut drag, steepened the root pitch to stop the root from stalling, and widened the chord for more lift and starting torque.
  
 <figure class="wt-fig narrow">
   <a href="{{ '/assets/images/wind-turbine/design-sketch.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/design-sketch.png' | relative_url }}" alt="Hand sketch of velocity triangles at the hub and tip of the blade"></a>
-  <figcaption>Credit to my groupmate Kat for this Sketch. Velocity triangles at the hub and tip. The inflow angle is steep near the hub and shallow at the tip, so the blade twists hard along its span.</figcaption>
+  <figcaption>Velocity triangles at the hub and tip. The inflow angle is steep at the hub and shallow at the tip, so the blade twists hard along its span.</figcaption>
 </figure>
  
 <figure class="wt-fig narrow">
   <a href="{{ '/assets/images/wind-turbine/bending-stress.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/bending-stress.png' | relative_url }}" alt="Plot of out-of-plane bending stress versus radial position"></a>
-  <figcaption>Bending stress along the blade in a worst-case 10 m/s gust. The peak stays far below Accura 25's 55 MPa flexural strength.</figcaption>
+  <figcaption>Bending stress along the blade in a 10 m/s gust, far below Accura 25's 55 MPa flexural strength.</figcaption>
 </figure>
- 
-## From "Drag Machine" to Final Design
- 
-Our first prototype wouldn't spin, even in wind above 8 m/s. We made three changes:
- 
-1. **Thinner trailing edge** to cut wake drag
-2. **Steeper root pitch** so the root stopped stalling and started adding torque
-3. **Wider chord** for more lift and starting torque, with the taper kept at the tip
  
 <figure class="wt-fig">
   <a href="{{ '/assets/images/wind-turbine/redesign.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/redesign.png' | relative_url }}" alt="Annotated comparison of the initial and final blade designs"></a>
+  <figcaption>The three changes from the initial prototype to the final design.</figcaption>
 </figure>
  
-## Wind Tunnel Results
+## Testing Summary
  
-We tested at four wind speeds from 3.9 to 5.6 m/s, adding load with a magnetic brake and measuring torque and RPM at each step.
+We tested the final rotor at four wind speeds from 3.9 to 5.6 m/s. At each speed we raised the magnetic brake current in steps from free spin to stall, logging torque, RPM, and Pitot-tube pressure at each step, and computed shaft power, power coefficient, and tip-speed ratio. The rotor reached 1.57 W at 5.6 m/s and 0.99 W at 5.1 m/s, 2.4× the reference blade. Peak efficiency came at a tip-speed ratio of about 4.3 instead of 7, and power at the design speed was about a third of our model's prediction, which we attribute to bearing friction, tip losses, and the wider chord. Our next iteration would design around a tip-speed ratio of 4.5 and build friction and tip losses into the model.
  
 <div class="wt-grid">
   <figure class="wt-fig">
     <a href="{{ '/assets/images/wind-turbine/power-curves.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/power-curves.png' | relative_url }}" alt="Shaft power versus rotation rate at four wind speeds"></a>
-    <figcaption>Power vs. RPM. Peak power rose almost sixfold from the lowest to the highest wind speed.</figcaption>
+    <figcaption>Power vs. RPM at each wind speed.</figcaption>
   </figure>
   <figure class="wt-fig">
     <a href="{{ '/assets/images/wind-turbine/vs-blade-7.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/vs-blade-7.png' | relative_url }}" alt="Power curve of our blade compared with the Lab 4 Blade 7 reference"></a>
-    <figcaption>Our blade vs. the reference (Lab 4 Blade 7): 0.99 W vs. 0.40 W. It still came out ahead at a lower wind speed.</figcaption>
+    <figcaption>Our blade vs. the reference blade: 0.99 W vs. 0.40 W.</figcaption>
   </figure>
   <figure class="wt-fig">
     <a href="{{ '/assets/images/wind-turbine/cp-vs-tsr.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/cp-vs-tsr.png' | relative_url }}" alt="Power coefficient versus tip speed ratio"></a>
-    <figcaption>Efficiency peaked at a tip-speed ratio of about 4.3, well below our design value of 7.</figcaption>
+    <figcaption>Efficiency peaked at a tip-speed ratio of about 4.3, below the design value of 7.</figcaption>
   </figure>
   <figure class="wt-fig">
     <a href="{{ '/assets/images/wind-turbine/power-vs-wind-speed.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/power-vs-wind-speed.png' | relative_url }}" alt="Shaft power versus wind speed at constant RPM compared with cubic scaling"></a>
-    <figcaption>Power climbed faster than the ideal V³ scaling, since the airfoil works better at higher Reynolds numbers.</figcaption>
+    <figcaption>Power rose faster than ideal V³ scaling as the airfoil performed better at higher Reynolds numbers.</figcaption>
   </figure>
 </div>
  
 <figure class="wt-fig">
   <a href="{{ '/assets/images/wind-turbine/stall-behavior.png' | relative_url }}"><img src="{{ '/assets/images/wind-turbine/stall-behavior.png' | relative_url }}" alt="Power plateau and sudden stall at 5.1 m/s, and torque versus speed"></a>
-  <figcaption>Something we didn't expect: power held flat between 1150 and 1450 RPM, then the whole blade stalled suddenly under heavy braking.</figcaption>
+  <figcaption>Power held flat between 1150 and 1450 RPM, then the whole blade stalled suddenly under heavy braking.</figcaption>
 </figure>
  
-## Takeaways
+## My Contribution
  
-- **The redesign worked.** The three changes took the rotor from not spinning at all to 1.57 W, and the blades held up through every test.
-- **The model was optimistic.** We measured about a third of the power our BEM model predicted at the design wind speed. Bearing friction, tip losses, and the wider chord pulled peak efficiency down to a tip-speed ratio of 4.3–4.8.
-- **Next time:** design around a tip-speed ratio of about 4.5, try a low-Reynolds-number airfoil that stalls more gently (such as the SG6043), and build measured friction and tip losses into the model.
+I worked on every stage of the project: the MATLAB BEM model, the blade CAD and bending-stress check, the redesign after the first prototype, running the wind tunnel tests and analyzing the data, and writing the final report and presentation.
